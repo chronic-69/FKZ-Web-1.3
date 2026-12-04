@@ -110,10 +110,10 @@
 
 /* ---------- Generated: chapter accents and node positions ---------- */
 .af-experience .service-chapter[data-chapter="0"]{--accent:#7FD8B7}
-.af-experience .diagram-0 .node-0{left:5%;top:34%;--node-color:#6CB8FF}
-.af-experience .diagram-0 .node-1{left:35%;top:34%;--node-color:#B9A2FF}
-.af-experience .diagram-0 .node-2{left:74%;top:17%;--node-color:#7FD8B7}
-.af-experience .diagram-0 .node-3{left:74%;top:57%;--node-color:#F2C46B}
+.af-experience .diagram-0 .node-0{left:3%;top:56%;--node-color:#6CB8FF}
+.af-experience .diagram-0 .node-1{left:27%;top:16%;--node-color:#B9A2FF}
+.af-experience .diagram-0 .node-2{left:52%;top:56%;--node-color:#F2C46B}
+.af-experience .diagram-0 .node-3{left:76%;top:16%;--node-color:#7FD8B7}
 .af-experience .service-chapter[data-chapter="1"]{--accent:#6CB8FF}
 .af-experience .diagram-1 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
 .af-experience .diagram-1 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
@@ -153,3 +153,33 @@
 .af-experience[data-layout=short]:not(.simple) .agent-menu, .af-experience[data-layout=short]:not(.simple) .menu-legend { display: none; }
 .af-experience.simple .agent-menu { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 @media (max-width: 540px) { .af-experience.simple .agent-menu { grid-template-columns: 1fr 1fr; } .af-experience.simple .agent-menu li { font-size: 12px; } }
+
+/* ---------- Top of hero: scrolling strip of agent examples ---------- */
+.af-experience .agent-ticker { margin-top: 22px; max-width: min(640px, 37vw); }
+.af-experience[data-layout=phone] .agent-ticker, .af-experience.simple .agent-ticker { max-width: none; }
+.af-experience .agent-ticker > p { margin: 0 0 9px; font-size: 12.5px; color: var(--af-muted); }
+.af-experience .ticker-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.af-experience .ticker-track { display: flex; width: max-content; animation: af-ticker 80s linear infinite; }
+.af-experience .ticker-track ul { display: flex; gap: 8px; margin: 0; padding: 0 8px 0 0; list-style: none; }
+.af-experience .ticker-track li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); font-size: 13px; color: var(--af-foreground); white-space: nowrap; }
+.af-experience .ticker-track li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--g); }
+.af-experience .agent-ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes af-ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .af-experience .ticker-track { animation: none; width: auto; }
+  .af-experience .ticker-track ul { flex-wrap: wrap; }
+  .af-experience .ticker-track ul[aria-hidden] { display: none; }
+  .af-experience .ticker-viewport { -webkit-mask-image: none; mask-image: none; }
+}
+.af-experience[data-layout=phone]:not(.simple) .agent-ticker { margin-top: 14px; }
+.af-experience[data-layout=phone]:not(.simple) .agent-ticker > p { font-size: 11.5px; margin-bottom: 6px; }
+.af-experience[data-layout=phone]:not(.simple) .ticker-track li { padding: 5px 10px; font-size: 12px; }
+.af-experience[data-layout=short]:not(.simple) .agent-ticker { display: none; }
+/* Shorter laptop screens: keep the intro clear of the chapter tabs */
+@media (max-height: 840px) {
+  .af-experience[data-layout=desktop]:not(.simple) .intro { top: 12%; }
+  .af-experience[data-layout=desktop]:not(.simple) .intro h1 { font-size: clamp(40px, 3.6vw, 52px); margin-bottom: 14px; }
+  .af-experience[data-layout=desktop]:not(.simple) .intro-description { font-size: 16px; margin-bottom: 18px; }
+  .af-experience[data-layout=desktop]:not(.simple) .intro-terms { margin-top: 16px; padding-top: 10px; }
+  .af-experience[data-layout=desktop]:not(.simple) .agent-ticker { margin-top: 14px; }
+}
