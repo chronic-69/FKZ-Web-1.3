@@ -845,3 +845,9 @@ body { background: var(--mist); color: var(--ink); }
 .offers h3 a:hover { color: var(--green); border-color: var(--green); }
 @media (max-width: 640px) { .agent-facts { grid-template-columns: 1fr 1fr; } .agent-incl, .agent-links { grid-template-columns: 1fr; } }
 .offers h3 a::after { content: " \2192"; color: var(--green); }
+
+/* Header logo (primary logo, transparent; source art in ~/Desktop/RAAS) */
+.wordmark-logo { align-items: center; }
+.wordmark-logo img { display: block; height: 40px; width: auto; transition: height .3s ease-out; }
+.site-header.is-scrolled .wordmark-logo img { height: 34px; }
+@media (max-width: 860px) { .wordmark-logo img, .site-header.is-scrolled .wordmark-logo img { height: 34px; } }
