@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fkzequities.com/</loc></url>
-  <url><loc>https://fkzequities.com/privacy.html</loc></url>
-  <url><loc>https://fkzequities.com/terms.html</loc></url>
-  <url><loc>https://fkzequities.com/faq.html</loc></url>
-  <url><loc>https://fkzequities.com/about.html</loc></url>
-  <url><loc>https://fkzequities.com/individuals.html</loc></url>
+  <url><loc>https://fkzequities.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://fkzequities.com/individuals</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://fkzequities.com/faq</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://fkzequities.com/about</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://fkzequities.com/privacy</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://fkzequities.com/terms</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

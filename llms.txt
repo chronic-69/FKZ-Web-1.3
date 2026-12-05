@@ -1,0 +1,31 @@
+# FKZ Equities
+
+> FKZ Equities LLC is a U.S. AI agent studio, a Colorado LLC serving clients nationwide and fully remote. We build and run AI agents that help small businesses book more customers: instant lead reply, missed-call text-back, after-hours booking, reviews, collections and back-office work. Flat monthly plans from $199, no setup fee, and a results guarantee. We also build personal AI agents, websites and automations for individuals at flat one-time prices.
+
+Key facts:
+- Plans: Agent plan $199/mo (Essential agent) or $299/mo (Revenue agent), with 500 conversations a month. Growth $499/mo: any 3 agents plus a weekly owner briefing, with 1,000 conversations a month. No setup fee and no per-lead fees. 3-month minimum, then month to month.
+- Complex agents (inventory reorder, scheduling and dispatch, invoice and order entry, paperwork): $1,000 to $5,000 setup plus $299 to $999/mo, quoted after a free audit.
+- Results guarantee: if the first 60 business days don't produce more booked customers than the 60 business days before you started (the baseline recorded at the free audit), the next month is free.
+- Agents work with your current website and tools. Every agent starts in draft mode, a person approves its work, and it can always hand off to a human. Clients own their data, and we never ask for passwords.
+- For individuals: personal AI agents (job search, inbox and calendar, money tracker, reseller) from $300, a personal website $250, a resume site $150, a link page $100, scripts and automations from $100, small web apps from $400. Pay once and own the result.
+- Contact: hello@fkzequities.com. Free results audit: https://fkzequities.com/#contact
+
+## Pages
+- [Home: AI agents, pricing, how it works](https://fkzequities.com/): the agent menu, plans and the free audit form
+- [Pricing (plain text)](https://fkzequities.com/pricing.md): every plan and price in one file
+- [Questions](https://fkzequities.com/faq): billing, the guarantee, setup, texting, data ownership
+- [For individuals](https://fkzequities.com/individuals): personal agents, websites and automations
+- [About](https://fkzequities.com/about): who we are and how we work
+
+## The 25 agents
+- Win customers: instant lead reply, missed-call text-back, after-hours booking, photo-to-estimate, lead qualify and route, revive old quotes, website concierge
+- Keep customers: no-show reminders, reviews, repeat-visit reminders, support triage, referrals
+- Market: job posts, Google Business Profile, competitor watch
+- Operations: inventory reorder, scheduling and dispatch, invoice and order entry, team answer desk, proposals and bids
+- Money and back office: collections, weekly cash snapshot, paperwork, applicant screening
+- Owner: daily or weekly owner briefing
+
+## Optional
+- [Free guide: 25 ways AI agents can grow a small business](https://fkzequities.com/#guide)
+- [Privacy policy](https://fkzequities.com/privacy)
+- [Terms of use](https://fkzequities.com/terms)
