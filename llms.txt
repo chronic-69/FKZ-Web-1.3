@@ -36,6 +36,20 @@ Key facts:
 - [Proposals and bids](https://fkzequities.com/agents/proposal-writer): drafts proposals from notes or an RFP for owner approval
 - [Collections](https://fkzequities.com/agents/invoice-collections): polite, escalating reminders on overdue invoices with a pay-now link
 
+## Essential agent pages ($199/mo each)
+- [Missed-call text-back](https://fkzequities.com/agents/missed-call-text-back): texts back every missed call in seconds, finds out what the caller needs and books them or flags a callback
+- [No-show reminders](https://fkzequities.com/agents/no-show-reminders): texts reminders before every appointment, lets customers confirm or move in one reply, and fills freed slots
+- [Review agent](https://fkzequities.com/agents/review-agent): asks every customer for a Google review at the right moment and drafts replies to every review
+- [Repeat-visit reminders](https://fkzequities.com/agents/repeat-visit-reminders): tracks when past customers are due for service, sends reminders and books the repeat visit
+- [Support triage](https://fkzequities.com/agents/support-triage): reads your email and DMs, answers common questions, drafts the rest and flags urgent messages so nothing slips
+- [Referral agent](https://fkzequities.com/agents/referral-agent): asks happy customers for referrals at the right moment, tracks who referred whom and sends the thank-yous
+- [Job posts](https://fkzequities.com/agents/job-posts): turns your job photos into posts for Google and social media, drafted for your approval, so your profiles stay current
+- [Google profile](https://fkzequities.com/agents/google-business-profile): posts weekly updates and keeps your hours, holiday hours and details right on your Google Business Profile
+- [Competitor watch](https://fkzequities.com/agents/competitor-watch): checks competitors' public prices and promotions every week and sends you a short summary with your price gaps
+- [Team answer desk](https://fkzequities.com/agents/team-answer-desk): answers your staff's questions 24/7 from your own docs and policies, cites the source, and says when it doesn't know
+- [Weekly cash snapshot](https://fkzequities.com/agents/weekly-cash-snapshot): sends you a one-page cash view every week: what's due in and out, odd charges flagged, and answers to money questions
+- [Applicant screening](https://fkzequities.com/agents/applicant-screening): replies to every job applicant, asks your must-have questions and books interviews on your calendar
+
 ## Optional
 - [Free guide: 25 ways AI agents can grow a small business](https://fkzequities.com/#guide)
 - [Privacy policy](https://fkzequities.com/privacy)

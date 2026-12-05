@@ -476,16 +476,34 @@
 
 // Agent pages link to /?agent=<slug>#contact: start the audit form with that agent filled in.
 (function () {
+  // Generated from fkz-hq/tools/agent_pages.py: slug -> [name, band, monthly price].
   var names = {
-    "instant-lead-reply": "Instant lead reply", "after-hours-booking": "After-hours booking",
-    "photo-to-estimate": "Photo-to-estimate", "lead-qualification": "Lead qualify and route",
-    "quote-follow-up": "Revive old quotes", "website-chat": "Website concierge",
-    "proposal-writer": "Proposals and bids", "invoice-collections": "Collections",
+    "instant-lead-reply": ["Instant lead reply", "Revenue", 299],
+    "missed-call-text-back": ["Missed-call text-back", "Essential", 199],
+    "after-hours-booking": ["After-hours booking", "Revenue", 299],
+    "photo-to-estimate": ["Photo-to-estimate", "Revenue", 299],
+    "lead-qualification": ["Lead qualify and route", "Revenue", 299],
+    "quote-follow-up": ["Revive old quotes", "Revenue", 299],
+    "website-chat": ["Website concierge", "Revenue", 299],
+    "no-show-reminders": ["No-show reminders", "Essential", 199],
+    "review-agent": ["Review agent", "Essential", 199],
+    "repeat-visit-reminders": ["Repeat-visit reminders", "Essential", 199],
+    "support-triage": ["Support triage", "Essential", 199],
+    "referral-agent": ["Referral agent", "Essential", 199],
+    "job-posts": ["Job posts", "Essential", 199],
+    "google-business-profile": ["Google profile", "Essential", 199],
+    "competitor-watch": ["Competitor watch", "Essential", 199],
+    "team-answer-desk": ["Team answer desk", "Essential", 199],
+    "proposal-writer": ["Proposals and bids", "Revenue", 299],
+    "invoice-collections": ["Collections", "Revenue", 299],
+    "weekly-cash-snapshot": ["Weekly cash snapshot", "Essential", 199],
+    "applicant-screening": ["Applicant screening", "Essential", 199]
   };
-  var name = names[new URLSearchParams(location.search).get("agent") || ""];
+  var agent = names[new URLSearchParams(location.search).get("agent") || ""];
   var form = document.getElementById("quote-form");
-  if (!name || !form) return;
+  if (!agent || !form) return;
+  var name = agent[0];
   var task = document.getElementById("f-task");
-  if (task && !task.value.trim()) task.value = "Agent I'm interested in: " + name + " (Revenue, $299/mo)";
+  if (task && !task.value.trim()) task.value = "Agent I'm interested in: " + name + " (" + agent[1] + ", $" + agent[2] + "/mo)";
   if (form.hasAttribute("data-steps")) form.dispatchEvent(new CustomEvent("qf:preset", { detail: "Agent plan: " + name }));
 })();
