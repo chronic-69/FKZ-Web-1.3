@@ -50,7 +50,7 @@
   /* ---- Static-layout navigation (used before GSAP loads, or with reduced motion) ---- */
   let timeline = null;
   const INTRO = 1, CHAPTER = 5, FINALE_OFFSET = 4.2, FINALE_HOLD = 0.8;
-  const VIEWPORTS_PER_CHAPTER = 1.35, MAX_CHAPTER_SCROLL = 1350, SCRUB = 0.65;
+  const VIEWPORTS_PER_CHAPTER = 1.05, MAX_CHAPTER_SCROLL = 1050, SCRUB = 0.65;
   const finaleAt = INTRO + (count - 1) * CHAPTER + FINALE_OFFSET;
 
   function scrollToPosition(at, behavior) {
@@ -118,6 +118,8 @@
       const chrome = root.querySelectorAll(".chapter-nav,.scroll-hint");
       const mid = (count - 1) / 2;
       const midIndex = Math.round(mid);
+      // Same overall fan width however many chapters there are (tuned for 4).
+      const fanStep = count > 1 ? 3 / (count - 1) : 1;
 
       const stageAt = (left, top) => ({
         x: (_, el) => scene.clientWidth * left - el.offsetLeft,
@@ -128,9 +130,9 @@
       gsap.set(panels, { xPercent: -50, yPercent: -50, transformPerspective: 1500, transformOrigin: "50% 50%" });
       panels.forEach((p, i) =>
         gsap.set(p, {
-          x: layout === "desktop" ? (scene.clientWidth < 1100 ? 60 : 150) + (i - mid) * (scene.clientWidth < 1100 ? 120 : 230) : (i - mid) * Math.min(40, scene.clientWidth * 0.08),
-          y: layout === "desktop" ? 35 + (i === midIndex ? -10 : 35) : i === midIndex ? -6 : 10,
-          z: -i * 100,
+          x: layout === "desktop" ? (scene.clientWidth < 1100 ? 60 : 150) + (i - mid) * fanStep * (scene.clientWidth < 1100 ? 120 : 230) : (i - mid) * fanStep * Math.min(40, scene.clientWidth * 0.08),
+          y: layout === "desktop" ? 30 + i * 12 * fanStep : 4 + i * 4 * fanStep,
+          z: -i * 100 * fanStep,
           rotationY: -32,
           rotationX: 12,
           rotationZ: -3,

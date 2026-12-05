@@ -157,3 +157,54 @@
   card.addEventListener("mouseleave", function () { progress.style.setProperty("--ps", "running"); });
   startProgress();
 })();
+
+/* Pricing receipts: preselect the plan in the audit form */
+(function () {
+  var select = document.getElementById("f-want");
+  if (!select) return;
+  document.querySelectorAll(".r-cta[data-plan]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var want = link.getAttribute("data-plan");
+      Array.prototype.forEach.call(select.options, function (o) { if (o.text === want) select.value = o.value; });
+    });
+  });
+})();
+
+/* Agent plan receipt: pick an agent, update its lines and price */
+(function () {
+  var pick = document.getElementById("agent-pick");
+  var dataEl = document.getElementById("agent-data");
+  if (!pick || !dataEl) return;
+  var data = JSON.parse(dataEl.textContent);
+  var list = document.getElementById("agent-lines");
+  var band = document.getElementById("agent-band");
+  var price = document.getElementById("agent-price");
+  var total = document.getElementById("agent-total");
+  var cta = document.getElementById("agent-cta");
+  var shared = ["500 conversations a month", "Monthly results report", "Works with your current site"];
+
+  function item(text) {
+    var li = document.createElement("li");
+    var a = document.createElement("span"); a.textContent = text;
+    var dots = document.createElement("i"); dots.setAttribute("aria-hidden", "true");
+    var b = document.createElement("span"); b.textContent = "Incl";
+    li.append(a, dots, b);
+    return li;
+  }
+  function render() {
+    var a = data[pick.value];
+    if (!a) return;
+    list.replaceChildren.apply(list, a.lines.concat(shared).map(item));
+    band.textContent = a.band + " agent";
+    price.textContent = total.textContent = "$" + a.price + ".00";
+    cta.setAttribute("data-agent", a.name);
+  }
+  pick.addEventListener("change", render);
+  render();
+
+  cta.addEventListener("click", function () {
+    var msg = document.getElementById("f-message");
+    var a = data[pick.value];
+    if (msg && a && !msg.value.trim()) msg.value = "Agent I picked: " + a.name + " (" + a.band + ", $" + a.price + "/mo)";
+  });
+})();

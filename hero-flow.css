@@ -109,22 +109,6 @@
 .af-experience .report-foot { margin: 12px 0 0; font-size: 10px; color: var(--af-panel-muted); }
 
 /* ---------- Generated: chapter accents and node positions ---------- */
-.af-experience .service-chapter[data-chapter="0"]{--accent:#7FD8B7}
-.af-experience .diagram-0 .node-0{left:3%;top:56%;--node-color:#6CB8FF}
-.af-experience .diagram-0 .node-1{left:27%;top:16%;--node-color:#B9A2FF}
-.af-experience .diagram-0 .node-2{left:52%;top:56%;--node-color:#F2C46B}
-.af-experience .diagram-0 .node-3{left:76%;top:16%;--node-color:#7FD8B7}
-.af-experience .service-chapter[data-chapter="1"]{--accent:#6CB8FF}
-.af-experience .diagram-1 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
-.af-experience .diagram-1 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
-.af-experience .diagram-1 .node-2{left:72%;top:19%;--node-color:#7FD8B7}
-.af-experience .diagram-1 .node-3{left:35%;top:65%;--node-color:#F08DB0}
-.af-experience .service-chapter[data-chapter="2"]{--accent:#F2C46B}
-.af-experience .service-chapter[data-chapter="3"]{--accent:#B9A2FF}
-.af-experience .diagram-3 .node-0{left:5%;top:34%;--node-color:#6CB8FF}
-.af-experience .diagram-3 .node-1{left:35%;top:34%;--node-color:#B9A2FF}
-.af-experience .diagram-3 .node-2{left:72%;top:17%;--node-color:#F2C46B}
-.af-experience .diagram-3 .node-3{left:72%;top:61%;--node-color:#7FD8B7}
 
 /* ---------- Finale: the 25-agent menu ---------- */
 .af-experience .flow-finale { padding: 90px 5% 60px; }
@@ -154,6 +138,35 @@
 .af-experience.simple .agent-menu { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 @media (max-width: 540px) { .af-experience.simple .agent-menu { grid-template-columns: 1fr 1fr; } .af-experience.simple .agent-menu li { font-size: 12px; } }
 
+/* ---------- Chapters: accents and node positions ---------- */
+.af-experience .service-chapter[data-chapter="0"]{--accent:#7FD8B7}
+.af-experience .service-chapter[data-chapter="1"]{--accent:#F2C46B}
+.af-experience .service-chapter[data-chapter="2"]{--accent:#6CB8FF}
+.af-experience .service-chapter[data-chapter="3"]{--accent:#F08DB0}
+.af-experience .service-chapter[data-chapter="4"]{--accent:#F2C46B}
+.af-experience .service-chapter[data-chapter="5"]{--accent:#B9A2FF}
+.af-experience .diagram-0 .node-0{left:3%;top:56%;--node-color:#6CB8FF}
+.af-experience .diagram-0 .node-1{left:27%;top:16%;--node-color:#B9A2FF}
+.af-experience .diagram-0 .node-2{left:52%;top:56%;--node-color:#F2C46B}
+.af-experience .diagram-0 .node-3{left:76%;top:16%;--node-color:#7FD8B7}
+.af-experience .diagram-1 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
+.af-experience .diagram-1 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
+.af-experience .diagram-1 .node-2{left:72%;top:19%;--node-color:#F2C46B}
+.af-experience .diagram-1 .node-3{left:35%;top:65%;--node-color:#F08DB0}
+.af-experience .diagram-2 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
+.af-experience .diagram-2 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
+.af-experience .diagram-2 .node-2{left:72%;top:19%;--node-color:#7FD8B7}
+.af-experience .diagram-2 .node-3{left:35%;top:65%;--node-color:#F08DB0}
+.af-experience .diagram-3 .node-0{left:3%;top:16%;--node-color:#F08DB0}
+.af-experience .diagram-3 .node-1{left:27%;top:56%;--node-color:#B9A2FF}
+.af-experience .diagram-3 .node-2{left:52%;top:16%;--node-color:#6CB8FF}
+.af-experience .diagram-3 .node-3{left:76%;top:56%;--node-color:#7FD8B7}
+.af-experience .diagram-5 .node-0{left:4%;top:37%;--node-color:#B9A2FF}
+.af-experience .diagram-5 .node-1{left:38%;top:10%;--node-color:#6CB8FF}
+.af-experience .diagram-5 .node-2{left:38%;top:64%;--node-color:#7FD8B7}
+.af-experience .diagram-5 .node-3{left:72%;top:10%;--node-color:#F2C46B}
+.af-experience .diagram-5 .node-4{left:72%;top:64%;--node-color:#F08DB0}
+.af-experience[data-layout=phone]:not(.simple) .flow-copy ol:has(> li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
 /* ---------- Top of hero: scrolling strip of agent examples ---------- */
 .af-experience .agent-ticker { margin-top: 22px; max-width: min(640px, 37vw); }
 .af-experience[data-layout=phone] .agent-ticker, .af-experience.simple .agent-ticker { max-width: none; }
@@ -183,3 +196,6 @@
   .af-experience[data-layout=desktop]:not(.simple) .intro-terms { margin-top: 16px; padding-top: 10px; }
   .af-experience[data-layout=desktop]:not(.simple) .agent-ticker { margin-top: 14px; }
 }
+
+.af-experience .intro h1 em { text-wrap: balance; }
+.af-experience[data-layout=desktop]:not(.simple) .flow-copy ol:has(> li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
