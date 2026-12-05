@@ -16,12 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=10">
-  <link rel="stylesheet" href="/hero-flow.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=15">
+  <link rel="stylesheet" href="/hero-flow.css?v=3">
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/main.js?v=8" defer></script>
-  <script src="/hero-flow.js?v=4" defer></script>
+  <script src="/main.js?v=14" defer></script>
+  <script src="/hero-flow.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,6 +34,7 @@
     "address": { "@type": "PostalAddress", "addressCountry": "US" }
   }
   </script>
+  <script src="/clarity.js?v=1" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -321,36 +322,151 @@
         <div>
           <div class="sec-head">
         <h2 class="heading">Get a free audit or quote</h2>
-        <p class="section-lede">Tell us about your business or project. Within one business day we'll send a one-page plan. Businesses get which agents would help most and what it would cost. Individuals get a flat price and a delivery date.</p>
+        <p class="section-lede">Four quick steps, under a minute. Within one business day we'll send a one-page plan. Businesses get which agents would help most and what it would cost. Individuals get a flat price and a delivery date.</p>
         </div>
           <p class="contact-alt">Prefer email? <a href="mailto:hello@fkzequities.com">hello@fkzequities.com</a></p>
         </div>
-        <form class="form" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <form class="form qform" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate data-steps
+              data-invalid="Add your name, email and phone so we can send your plan."
+              data-ok="Got it. Your plan is on its way within one business day.">
           <input type="hidden" name="access_key" value="dd344aa2-5a35-4643-804f-fb34612af4bc">
           <input type="hidden" name="subject" value="New audit or quote request from fkzequities.com">
+          <input type="hidden" name="from_name" value="fkzequities.com audit form">
+          <input type="hidden" id="f-want" name="interested_in" value="Not sure yet">
+          <input type="hidden" name="goals" data-collect="goals" value="">
+          <input type="hidden" name="personal_goals" data-collect="personal_goals" value="">
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="field-row">
-            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="f-business">Business name <span class="opt">(if any)</span></label><input id="f-business" name="business" type="text" autocomplete="organization"></div>
+
+          <div class="qf-progress" hidden>
+            <p class="qf-count"><span data-step-label>Step 1 of 4</span><span class="qf-time" data-time-left>About 60 seconds</span></p>
+            <div class="qf-bar" aria-hidden="true"><i data-bar></i></div>
           </div>
-          <div class="field-row">
-            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+
+          <fieldset class="qf-step" data-step="1">
+            <legend class="qf-q">Who is this for?</legend>
+            <div class="qf-choices qf-2">
+              <label class="qf-choice"><input type="radio" name="for" value="A business" required data-path="biz"><span><b>My business</b><small>More customers, less busywork</small></span></label>
+              <label class="qf-choice"><input type="radio" name="for" value="Me personally" data-path="ind"><span><b>Me personally</b><small>A personal agent, site or project</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qf-step" data-step="2" data-show="biz">
+            <legend class="qf-q">What would help most? <span class="qf-hint">Pick any</span></legend>
+            <div class="qf-choices">
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="More booked customers"><span><b>More booked customers</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="Answer every lead fast"><span><b>Answer every lead fast</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="More 5-star reviews"><span><b>More 5-star reviews</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="Get paid faster"><span><b>Get paid faster</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="Less admin and busywork"><span><b>Less admin and busywork</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="goals" value="A new website"><span><b>A new website</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qf-step" data-step="2" data-show="ind">
+            <legend class="qf-q">What do you want done? <span class="qf-hint">Pick any</span></legend>
+            <div class="qf-choices">
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Personal AI agent"><span><b>A personal AI agent</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Website or portfolio"><span><b>Website or portfolio</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Resume site or link page"><span><b>Resume site or link page</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Script or automation"><span><b>Script or automation</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Small web app or tool"><span><b>Small web app or tool</b></span></label>
+              <label class="qf-choice"><input type="checkbox" data-group="personal_goals" value="Something else"><span><b>Something else</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qf-step" data-step="3" data-show="biz">
+            <legend class="qf-q">Tell us a bit more</legend>
+            <div class="field"><label for="f-task">What should the agent handle, or what result do you want? <span class="opt">(optional)</span></label><textarea id="f-task" name="agent_task" rows="2" placeholder="e.g. Answer every missed call and book the job."></textarea></div>
+            <div class="qf-block" data-goals="More booked customers|Answer every lead fast">
+              <p class="qf-sub" id="l-leads">Current leads or inquiries per month</p>
+              <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-leads">
+                <label class="qf-choice"><input type="radio" name="leads_now" value="0 to 5"><span><b>0–5</b></span></label>
+                <label class="qf-choice"><input type="radio" name="leads_now" value="6 to 20"><span><b>6–20</b></span></label>
+                <label class="qf-choice"><input type="radio" name="leads_now" value="21 to 50"><span><b>21–50</b></span></label>
+                <label class="qf-choice"><input type="radio" name="leads_now" value="More than 50"><span><b>50+</b></span></label>
+                <label class="qf-choice"><input type="radio" name="leads_now" value="Not sure"><span><b>Not sure</b></span></label>
+              </div>
+            </div>
+            <div class="qf-block" data-goals="Get paid faster">
+              <p class="qf-sub" id="l-unpaid">Unpaid invoices at any one time</p>
+              <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-unpaid">
+                <label class="qf-choice"><input type="radio" name="unpaid_now" value="Under $5,000"><span><b>Under $5k</b></span></label>
+                <label class="qf-choice"><input type="radio" name="unpaid_now" value="$5,000 to $25,000"><span><b>$5k–25k</b></span></label>
+                <label class="qf-choice"><input type="radio" name="unpaid_now" value="More than $25,000"><span><b>$25k+</b></span></label>
+                <label class="qf-choice"><input type="radio" name="unpaid_now" value="Not sure"><span><b>Not sure</b></span></label>
+              </div>
+            </div>
+            <div class="qf-block" data-goals="More 5-star reviews">
+              <p class="qf-sub" id="l-reviews">Google reviews you have now</p>
+              <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-reviews">
+                <label class="qf-choice"><input type="radio" name="reviews_now" value="Under 20"><span><b>Under 20</b></span></label>
+                <label class="qf-choice"><input type="radio" name="reviews_now" value="20 to 100"><span><b>20–100</b></span></label>
+                <label class="qf-choice"><input type="radio" name="reviews_now" value="More than 100"><span><b>100+</b></span></label>
+                <label class="qf-choice"><input type="radio" name="reviews_now" value="None yet"><span><b>None yet</b></span></label>
+              </div>
+            </div>
+            <div class="qf-block" data-goals="Less admin and busywork">
+              <p class="qf-sub" id="l-admin">Hours a week spent on admin</p>
+              <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-admin">
+                <label class="qf-choice"><input type="radio" name="admin_hours" value="Under 5"><span><b>Under 5</b></span></label>
+                <label class="qf-choice"><input type="radio" name="admin_hours" value="5 to 10"><span><b>5–10</b></span></label>
+                <label class="qf-choice"><input type="radio" name="admin_hours" value="10 to 20"><span><b>10–20</b></span></label>
+                <label class="qf-choice"><input type="radio" name="admin_hours" value="More than 20"><span><b>20+</b></span></label>
+              </div>
+            </div>
+            <div class="qf-block" data-goals="A new website">
+              <p class="qf-sub" id="l-site">Do you have a website now?</p>
+              <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-site">
+                <label class="qf-choice"><input type="radio" name="website_now" value="Yes, but it needs work"><span><b>Yes, needs work</b></span></label>
+                <label class="qf-choice"><input type="radio" name="website_now" value="Yes, it's fine"><span><b>Yes, it's fine</b></span></label>
+                <label class="qf-choice"><input type="radio" name="website_now" value="No"><span><b>No</b></span></label>
+              </div>
+            </div>
+            <div class="field"><label for="f-business">Business name or website <span class="opt">(optional)</span></label><input id="f-business" name="business" type="text" autocomplete="organization" placeholder="e.g. Rivera Plumbing or riveraplumbing.com"></div>
+          </fieldset>
+
+          <fieldset class="qf-step" data-step="3" data-show="ind">
+            <legend class="qf-q">Tell us a bit more</legend>
+            <div class="field"><label for="f-task-ind">What should it do, or what result do you want? <span class="opt">(optional)</span></label><textarea id="f-task-ind" name="agent_task" rows="2" placeholder="e.g. Find internships that fit my resume and track every application."></textarea></div>
+            <p class="qf-sub" id="l-budget">Budget</p>
+            <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-budget">
+              <label class="qf-choice"><input type="radio" name="budget" value="Under $150"><span><b>Under $150</b></span></label>
+              <label class="qf-choice"><input type="radio" name="budget" value="$150 to $400"><span><b>$150–400</b></span></label>
+              <label class="qf-choice"><input type="radio" name="budget" value="$400 to $1,000"><span><b>$400–1k</b></span></label>
+              <label class="qf-choice"><input type="radio" name="budget" value="More than $1,000"><span><b>$1k+</b></span></label>
+              <label class="qf-choice"><input type="radio" name="budget" value="Not sure"><span><b>Not sure</b></span></label>
+            </div>
+            <p class="qf-sub" id="l-when">When do you need it?</p>
+            <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-when">
+              <label class="qf-choice"><input type="radio" name="timeline" value="As soon as possible"><span><b>ASAP</b></span></label>
+              <label class="qf-choice"><input type="radio" name="timeline" value="Within a month"><span><b>This month</b></span></label>
+              <label class="qf-choice"><input type="radio" name="timeline" value="Just exploring"><span><b>Just exploring</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="qf-step" data-step="4">
+            <legend class="qf-q">Where should we send your plan?</legend>
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required data-msg="Add your name."><p class="qf-err" data-err-for="f-name" hidden></p></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@business.com" data-msg="Add a valid email, like name@business.com."><p class="qf-err" data-err-for="f-email" hidden></p><p class="qf-suggest" data-suggest hidden></p></div>
+            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(555) 555-0123" data-msg="Add a phone number with area code."><p class="qf-err" data-err-for="f-phone" hidden></p></div>
+            <p class="qf-sub" id="l-contact">Best way to send you updates</p>
+            <div class="qf-choices qf-pills" role="radiogroup" aria-labelledby="l-contact">
+              <label class="qf-choice"><input type="radio" name="contact_by" value="Email" checked><span><b>Email</b></span></label>
+              <label class="qf-choice"><input type="radio" name="contact_by" value="Text"><span><b>Text</b></span></label>
+            </div>
+            <p class="qf-sms" data-sms hidden>By choosing Text, you agree to receive texts from FKZ Equities LLC about your request. Message frequency varies. Msg &amp; data rates may apply. <strong>Reply STOP to opt out, HELP for help.</strong> Texts are optional.</p>
+            <div class="qf-agree">
+              <input type="checkbox" id="f-age" name="age_confirm" value="Confirmed 18 or older and agreed to Terms and Privacy policy" required data-age-gate data-msg="Confirm you're 18 or older to send your request.">
+              <label for="f-age">I'm 18 or older, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>.</label>
+            </div>
+            <p class="qf-trust">We use your details only to send your plan and follow up on it. Never sold, never shared for marketing.</p>
+          </fieldset>
+
+          <div class="qf-nav">
+            <button class="qf-back btn-outline btn" type="button" data-back hidden>Back</button>
+            <button class="qf-next btn" type="button" data-next hidden>Continue</button>
+            <button class="btn qf-submit" type="submit" aria-disabled="true">Get my free plan</button>
           </div>
-          <div class="field-row">
-            <div class="field"><label for="f-want">Interested in</label>
-              <select id="f-want" name="interested_in"><option>Not sure yet</option><option>Agent plan ($199–299/mo)</option><option>Growth plan ($499/mo)</option><option>A complex agent (quoted)</option><option>A one-time website</option><option>A personal project</option></select></div>
-            <div class="field"><label for="f-leads">New leads per month <span class="opt">(businesses)</span></label>
-              <select id="f-leads" name="leads_now"><option>Not sure</option><option>0 to 5</option><option>6 to 20</option><option>21 to 50</option><option>More than 50</option></select></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-value">A new customer is worth <span class="opt">(businesses)</span></label>
-              <select id="f-value" name="customer_value"><option>Not sure</option><option>Under $200</option><option>$200 to $1,000</option><option>$1,000 to $5,000</option><option>More than $5,000</option></select></div>
-            <div class="field"><label for="f-budget">Budget <span class="opt">(individuals)</span></label>
-              <select id="f-budget" name="budget"><option>Not sure</option><option>Under $150</option><option>$150 to $400</option><option>$400 to $1,000</option><option>More than $1,000</option></select></div>
-          </div>
-          <div class="field"><label for="f-message">What would you like more of, or done?</label><textarea id="f-message" name="message" rows="3" placeholder="Your website if you have one, your service area, or the project you have in mind."></textarea></div>
-          <button class="btn" type="submit">Send my request</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -377,10 +493,10 @@
               <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
             </div>
             <div class="signup-consent">
-              <input type="checkbox" id="s-consent" name="privacy_consent" value="Agreed to privacy policy and emails" required data-msg="Check the box to agree to the privacy policy to get the guide.">
-              <label for="s-consent">I agree to the <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> and to receive the guide and occasional emails from FKZ.</label>
+              <input type="checkbox" id="s-consent" name="privacy_consent" value="Confirmed 18 or older, agreed to Terms, Privacy policy and emails" required data-age-gate data-msg="Confirm you're 18 or older and agree to get the guide.">
+              <label for="s-consent">I'm 18 or older, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a>, the <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>, and to receive the guide and occasional emails from FKZ.</label>
             </div>
-            <button class="btn signup-btn" type="submit">Get the free guide</button>
+            <button class="btn signup-btn" type="submit" aria-disabled="true">Get the free guide</button>
             <p class="signup-fine">Instant download. No spam, unsubscribe anytime.</p>
             <p class="form-status" role="status" aria-live="polite"></p>
             <a class="btn guide-dl" href="/guides/25-ways-ai-agents-small-business.pdf" download hidden>Download the guide (PDF)</a>
@@ -398,7 +514,7 @@
           <p>AI agents that bring businesses more customers and give people their time back. Serving clients nationwide.</p>
         </div>
         <nav class="footer-col" aria-label="Services"><p class="footer-h">Services</p><a href="/#agents">AI agents</a><a href="/#rates">Plans and pricing</a><a href="/individuals.html">For individuals</a><a href="/#how">How it works</a></nav>
-        <nav class="footer-col" aria-label="Company"><p class="footer-h">Company</p><a href="/about.html">About us</a><a href="/#trust">Security and privacy</a><a href="/#guide">Free guide</a><a href="/faq.html">Questions</a><a href="/#contact">Get a free audit</a><a href="/privacy.html">Privacy policy</a></nav>
+        <nav class="footer-col" aria-label="Company"><p class="footer-h">Company</p><a href="/about.html">About us</a><a href="/#trust">Security and privacy</a><a href="/#guide">Free guide</a><a href="/faq.html">Questions</a><a href="/#contact">Get a free audit</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a></nav>
         <div class="footer-col"><p class="footer-h">Contact</p><a href="mailto:hello@fkzequities.com">hello@fkzequities.com</a><span>Replies within one business day</span></div>
       </div>
       <p class="footer-legal">&copy; 2026 FKZ Equities LLC. All rights reserved.</p>

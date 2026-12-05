@@ -72,7 +72,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   const kinds = sections.map((s) => s.dataset.kind);
-  let panelFit = 0.85, stageY = 0.45, layout = "desktop";
+  let panelFit = 0.85, stageY = 0.45, introFit = 0.6, introY = 0.45, introHidden = false, layout = "desktop";
   let fittedWidth = 0, fittedWindowHeight = 0;
 
   const copyBottom = () =>
@@ -87,14 +87,28 @@
     fittedWidth = width;
     fittedWindowHeight = height;
     if (layout === "phone") {
-      const top = copyBottom() + 35;
-      const bottom = sceneHeight - 90;
-      panelFit = Math.max(0.2, Math.min((width * 0.95) / 800, (bottom - top) / 470, 0.75));
-      stageY = Math.min(sceneHeight - 90 - 235 * panelFit, Math.max(top + 235 * panelFit, sceneHeight * 0.61)) / sceneHeight;
+      // Phone panels are 640px wide (see hero-flow.css). Fit each chapter panel into the gap
+      // between the tallest chapter copy and the chapter buttons, as large as the width allows.
+      const navEl = root.querySelector(".chapter-nav");
+      const navTop = navEl ? navEl.offsetTop : sceneHeight - 90;
+      const bottomOf = (sel) => Math.max(0, ...Array.from(root.querySelectorAll(sel), (c) => c.offsetTop + c.offsetHeight));
+      const top = bottomOf(".flow-copy") + 14;
+      const avail = Math.max(120, navTop - 12 - top);
+      panelFit = Math.max(0.2, Math.min((width * 0.9) / 640, avail / 500, 0.9));
+      stageY = (top + avail / 2) / sceneHeight;
+      // The opening fan sits between the intro text and the buttons.
+      const introTop = bottomOf(".intro") + 8;
+      const introAvail = Math.max(100, navTop - 8 - introTop);
+      // Too little room under the intro text on short phones: show the panels from the first chapter instead.
+      introHidden = navTop - 8 - introTop < 150;
+      introFit = Math.max(0.2, Math.min(panelFit * 0.92, introAvail / 520));
+      introY = (introTop + introAvail / 2) / sceneHeight;
     } else if (layout === "short") {
+      introHidden = false;
       panelFit = Math.min((width * 0.48) / 800, (sceneHeight - 100) / 470);
       stageY = 0.43;
     } else {
+      introHidden = false;
       // Fill the right side of the screen: as large as the width and height allow.
       panelFit = width < 1100 ? 0.68 : Math.max(0.7, Math.min(1.12, (width * 0.56) / 800, (sceneHeight - 250) / 470));
       stageY = 0.47;
@@ -127,17 +141,18 @@
       });
 
       gsap.set(stages, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+      if (layout === "phone") gsap.set(stages, stageAt(0.5, introY));
       gsap.set(panels, { xPercent: -50, yPercent: -50, transformPerspective: 1500, transformOrigin: "50% 50%" });
       panels.forEach((p, i) =>
         gsap.set(p, {
           x: layout === "desktop" ? (scene.clientWidth < 1100 ? 60 : 150) + (i - mid) * fanStep * (scene.clientWidth < 1100 ? 120 : 230) : (i - mid) * fanStep * Math.min(40, scene.clientWidth * 0.08),
           y: layout === "desktop" ? 30 + i * 12 * fanStep : 4 + i * 4 * fanStep,
           z: -i * 100 * fanStep,
-          rotationY: -32,
-          rotationX: 12,
-          rotationZ: -3,
-          scale: layout === "desktop" ? (scene.clientWidth < 1100 ? 0.55 : Math.min(0.72, panelFit * 0.72)) : panelFit * 0.8,
-          autoAlpha: i === 0 ? 1 : 0.9,
+          rotationY: layout === "phone" ? -18 : -32,
+          rotationX: layout === "phone" ? 8 : 12,
+          rotationZ: layout === "phone" ? -2 : -3,
+          scale: layout === "desktop" ? (scene.clientWidth < 1100 ? 0.55 : Math.min(0.72, panelFit * 0.72)) : layout === "phone" ? introFit : panelFit * 0.8,
+          autoAlpha: introHidden ? 0 : i === 0 ? 1 : 0.9,
           zIndex: count - i,
         }));
       // Keep the fanned deck inside the viewport.
@@ -189,8 +204,8 @@
             x: j === i ? 0 : j < i ? -580 : 530,
             y: j === i ? 0 : 40,
             z: j === i ? 50 : -500,
-            rotationY: j === i ? -8 : j < i ? 35 : -35,
-            rotationX: j === i ? 5 : 12,
+            rotationY: j === i ? (layout === "phone" ? -3 : -8) : j < i ? 35 : -35,
+            rotationX: j === i ? (layout === "phone" ? 2 : 5) : 12,
             rotationZ: 0,
             scale: () => (j === i ? panelFit : panelFit * 0.74),
             autoAlpha: j === i ? 1 : 0,

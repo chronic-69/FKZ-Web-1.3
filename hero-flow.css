@@ -91,7 +91,13 @@
 .af-experience .chapter-nav button { font-size: 13px; }
 .af-experience[data-layout=phone]:not(.simple) .chapter-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .af-experience[data-layout=phone]:not(.simple) .chapter-nav button { font-size: 10.5px; }
+/* Stack the six panel layers front to back so the fan never shows a later panel over an earlier one. */
+.af-experience .service-chapter:nth-child(1) .stage { z-index: 5; }
+.af-experience .service-chapter:nth-child(2) .stage { z-index: 4; }
+.af-experience .service-chapter:nth-child(3) .stage { z-index: 3; }
 .af-experience .service-chapter:nth-child(4) .stage { z-index: 2; }
+.af-experience .service-chapter:nth-child(5) .stage { z-index: 1; }
+.af-experience .service-chapter:nth-child(6) .stage { z-index: 0; }
 .af-experience .experience-footer { font-size: 10px; letter-spacing: .06em; }
 .af-experience .demo-label { max-width: none; }
 .af-experience .data-scene table { font: 12px var(--font); }
@@ -199,3 +205,26 @@
 
 .af-experience .intro h1 em { text-wrap: balance; }
 .af-experience[data-layout=desktop]:not(.simple) .flow-copy ol:has(> li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+
+/* Phone: a narrower 640px panel without the icon rail, so it scales up about a third larger on screen.
+   Text sizes divide by --panel-fit so labels land at roughly 11-13px on screen. */
+.af-experience[data-layout=phone]:not(.simple) .flow-panel { width: 640px; }
+.af-experience[data-layout=phone]:not(.simple) .rail { display: none; }
+.af-experience[data-layout=phone]:not(.simple) .node { width: 136px; }
+.af-experience[data-layout=phone]:not(.simple) .node strong { font-size: calc(12.5px / var(--panel-fit, 1)); line-height: 1.08; }
+.af-experience[data-layout=phone]:not(.simple) .node-icon { margin-bottom: 4px; }
+.af-experience[data-layout=phone]:not(.simple) .node-icon svg { width: calc(12px / var(--panel-fit, 1)); height: calc(12px / var(--panel-fit, 1)); }
+.af-experience[data-layout=phone]:not(.simple) .panel-top strong { font-size: calc(12px / var(--panel-fit, 1)); }
+.af-experience[data-layout=phone]:not(.simple) .panel-status { font-size: calc(9.5px / var(--panel-fit, 1)); padding: 3px 8px; }
+.af-experience[data-layout=phone]:not(.simple) .panel-bottom > span { font-size: calc(9.5px / var(--panel-fit, 1)); }
+.af-experience[data-layout=phone]:not(.simple) .build-scene { padding: 20px 24px; }
+.af-experience[data-layout=phone]:not(.simple) .build-label { font-size: calc(8.5px / var(--panel-fit, 1)); margin-bottom: 14px; }
+.af-experience[data-layout=phone]:not(.simple) .build-label span { display: none; }
+.af-experience[data-layout=phone]:not(.simple) .report-scene h3 { font-size: calc(13px / var(--panel-fit, 1)); margin-bottom: 12px; }
+.af-experience[data-layout=phone]:not(.simple) .report-grid { grid-template-columns: repeat(2, 1fr); }
+.af-experience[data-layout=phone]:not(.simple) .report-grid div { padding: 8px 14px; }
+.af-experience[data-layout=phone]:not(.simple) .report-grid dt { font-size: calc(9px / var(--panel-fit, 1)); }
+.af-experience[data-layout=phone]:not(.simple) .report-grid dd { font-size: calc(14px / var(--panel-fit, 1)); margin-top: 2px; }
+.af-experience[data-layout=phone]:not(.simple) .report-grid dd small { font-size: calc(9px / var(--panel-fit, 1)); }
+.af-experience[data-layout=phone]:not(.simple) .report-summary { font-size: calc(9.5px / var(--panel-fit, 1)); line-height: 1.4; margin-top: 12px; }
+.af-experience[data-layout=phone]:not(.simple) .report-foot { display: none; }
