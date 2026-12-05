@@ -12,6 +12,7 @@ Key facts:
 
 ## Pages
 - [Home: AI agents, pricing, how it works](https://fkzequities.com/): the agent menu, plans and the free audit form
+- [All 25 AI agents with prices](https://fkzequities.com/agents)
 - [Pricing (plain text)](https://fkzequities.com/pricing.md): every plan and price in one file
 - [Questions](https://fkzequities.com/faq): billing, the guarantee, setup, texting, data ownership
 - [For individuals](https://fkzequities.com/individuals): personal agents, websites and automations
@@ -24,6 +25,16 @@ Key facts:
 - Operations: inventory reorder, scheduling and dispatch, invoice and order entry, team answer desk, proposals and bids
 - Money and back office: collections, weekly cash snapshot, paperwork, applicant screening
 - Owner: daily or weekly owner briefing
+
+## Revenue agent pages ($299/mo each)
+- [Instant lead reply](https://fkzequities.com/agents/instant-lead-reply): replies to every new lead in under 60 seconds and books the job
+- [After-hours booking](https://fkzequities.com/agents/after-hours-booking): books appointments from chat, text and DMs at night and on weekends
+- [Photo-to-estimate](https://fkzequities.com/agents/photo-to-estimate): ballpark estimates from customer photos, approved by the owner
+- [Lead qualify and route](https://fkzequities.com/agents/lead-qualification): scores leads on the owner's criteria and routes hot ones
+- [Revive old quotes](https://fkzequities.com/agents/quote-follow-up): personal follow-ups on quotes that went quiet
+- [Website concierge](https://fkzequities.com/agents/website-chat): chat on the current website, answering from approved content only
+- [Proposals and bids](https://fkzequities.com/agents/proposal-writer): drafts proposals from notes or an RFP for owner approval
+- [Collections](https://fkzequities.com/agents/invoice-collections): polite, escalating reminders on overdue invoices with a pay-now link
 
 ## Optional
 - [Free guide: 25 ways AI agents can grow a small business](https://fkzequities.com/#guide)

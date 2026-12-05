@@ -473,3 +473,19 @@
     if (msg && a && !msg.value.trim()) msg.value = "Agent I picked: " + a.name + " (" + a.band + ", $" + a.price + "/mo)";
   });
 })();
+
+// Agent pages link to /?agent=<slug>#contact: start the audit form with that agent filled in.
+(function () {
+  var names = {
+    "instant-lead-reply": "Instant lead reply", "after-hours-booking": "After-hours booking",
+    "photo-to-estimate": "Photo-to-estimate", "lead-qualification": "Lead qualify and route",
+    "quote-follow-up": "Revive old quotes", "website-chat": "Website concierge",
+    "proposal-writer": "Proposals and bids", "invoice-collections": "Collections",
+  };
+  var name = names[new URLSearchParams(location.search).get("agent") || ""];
+  var form = document.getElementById("quote-form");
+  if (!name || !form) return;
+  var task = document.getElementById("f-task");
+  if (task && !task.value.trim()) task.value = "Agent I'm interested in: " + name + " (Revenue, $299/mo)";
+  if (form.hasAttribute("data-steps")) form.dispatchEvent(new CustomEvent("qf:preset", { detail: "Agent plan: " + name }));
+})();

@@ -187,6 +187,8 @@
           start: "top top",
           end: () => "+=" + Math.min(viewport.clientHeight * VIEWPORTS_PER_CHAPTER, MAX_CHAPTER_SCROLL) * count,
           pin: viewport,
+          // A wrapper that already exists in the HTML, so pinning doesn't move the hero in the DOM (a move counts as a new paint and delays LCP).
+          pinSpacer: root.querySelector(".hero-pin"),
           scrub: SCRUB,
           invalidateOnRefresh: true,
         },
