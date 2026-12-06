@@ -12,7 +12,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chat.css?v=1";
+  css.href = "/chat.css?v=3";
   document.head.appendChild(css);
 
   var local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -57,6 +57,7 @@
   panel.id = "fkzc-panel";
   panel.hidden = true;
   panel.setAttribute("aria-label", "Chat with FKZ's AI assistant");
+  panel.setAttribute("data-clarity-mask", "True"); // never record chat messages in Clarity replays
 
   var head = el("header", "fkzc-head");
   var title = el("div", "fkzc-title");
@@ -99,7 +100,18 @@
   panel.appendChild(form);
   panel.appendChild(note);
 
+  function saved() {
+    try { return JSON.parse(sessionStorage.getItem("fkz-chat-log") || "[]"); } catch (e) { return []; }
+  }
+  function remember(role, text, opts) {
+    var items = saved();
+    if (role === "bot" && text === GREETING && items.length) return;
+    items.push({ r: role, t: text, a: !!(opts && opts.audit) });
+    try { sessionStorage.setItem("fkz-chat-log", JSON.stringify(items.slice(-60))); } catch (e) {}
+  }
+
   function add(role, text, opts) {
+    if (!(opts && opts.temp)) remember(role, text, opts);
     var row = el("div", "fkzc-msg fkzc-" + role);
     var bubble = el("div", "fkzc-bubble");
     if (role === "bot") linkify(text, bubble); else bubble.textContent = text;
@@ -115,10 +127,8 @@
     return row;
   }
 
-  // Follow-up box: shown under a reply when the agent offers it, once per conversation. The lead is saved by the
-  // agent Worker (/api/lead, which writes the summary) and emailed to the owner through the same Web3Forms
-  // inbox as the audit form.
-  var W3F_KEY = "dd344aa2-5a35-4643-804f-fb34612af4bc";
+  // Follow-up box: shown under a reply when the agent offers it, once per conversation. The agent Worker
+  // (/api/lead) saves the lead with a summary and emails it to the owner from FKZ's Gmail.
   var leadSent = sessionStorage.getItem("fkz-chat-lead") === "1";
   var leadShown = false;
 
@@ -180,25 +190,7 @@
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok || !res.d.ok) throw new Error(res.d.error || "failed");
-          var d = res.d;
-          if (d.duplicate) return d;
-          var fd = new FormData();
-          fd.append("access_key", W3F_KEY);
-          fd.append("subject", "New chat lead from fkzequities.com (" + (d.urgency || "medium") + " urgency)");
-          fd.append("from_name", "fkzequities.com website chat");
-          fd.append("email", em);
-          fd.append("name", name.value.trim() || "(not given)");
-          fd.append("Summary", d.summary || "");
-          fd.append("Interested in", (d.interests || []).join(", ") || "-");
-          fd.append("Suggested next step", d.suggested_next_step || "-");
-          fd.append("Visitor", (d.visitor_type || "") + (d.business_type ? " (" + d.business_type + ")" : ""));
-          fd.append("Page", location.pathname + location.hash);
-          fd.append("Conversation ID", convId);
-          fd.append("Transcript", d.transcript || "");
-          fd.append("age_confirm", "Confirmed 18 or older and agreed to Terms and Privacy policy (website chat)");
-          // The lead is already saved; if this email fails it still shows up in Supabase and the owner briefing.
-          return fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd })
-            .catch(function () {}).then(function () { return d; });
+          return res.d;
         })
         .then(function () {
           leadSent = true;
@@ -249,7 +241,11 @@
     if (open) {
       panel.hidden = false;
       btn.classList.add("is-open");
-      if (!log.childNodes.length) add("bot", GREETING);
+      if (!log.childNodes.length) {
+        var past = convId ? saved() : [];
+        if (past.length) past.forEach(function (m) { add(m.r, m.t, { audit: m.a, temp: true }); });
+        else add("bot", GREETING);
+      }
       if (!calm.matches && panel.animate) anim = morph(true);
       input.focus({ preventScroll: true });
       return;
@@ -287,6 +283,7 @@
     leadShown = false;
     sessionStorage.removeItem("fkz-chat-id");
     sessionStorage.removeItem("fkz-chat-lead");
+    sessionStorage.removeItem("fkz-chat-log");
     log.textContent = "";
     add("bot", GREETING);
     input.value = "";
@@ -332,7 +329,7 @@
     add("user", text);
     input.value = "";
     input.style.height = "auto";
-    var typing = add("bot", "…");
+    var typing = add("bot", "…", { temp: true });
     typing.classList.add("fkzc-typing");
     fetch(endpoint, {
       method: "POST",

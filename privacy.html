@@ -27,6 +27,7 @@
   <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=18">
   <script src="/main.js?v=16" defer></script>
+  <script src="/chat.js?v=3" data-endpoint="https://fkz-concierge.fkzequities.workers.dev/api/chat" data-live="true" defer></script>
   <script src="/clarity.js?v=1" defer></script>
   <script type="application/ld+json">
 {
@@ -95,12 +96,12 @@
     <div class="wrap prose legal">
       <h1 class="heading">Privacy policy</h1>
       <p class="legal-date">Effective December 5, 2026</p>
-      <p>This policy explains what FKZ Equities LLC ("FKZ", "we", "us") collects through fkzequities.com and when we talk with you about our services, how we use it, and the choices you have. It covers this website, our audit and quote forms, the free guide, and the texts, calls and emails we send about your request.</p>
+      <p>This policy explains what FKZ Equities LLC ("FKZ", "we", "us") collects through fkzequities.com and when we talk with you about our services, how we use it, and the choices you have. It covers this website, our audit and quote forms, the website chat, the free guide, and the texts, calls and emails we send about your request.</p>
 
       <div class="legal-summary">
         <h2>The short version</h2>
         <ul>
-          <li>We collect what you type into our forms, plus visit statistics and records of how visitors use the site (clicks, scrolling), with anything typed into forms hidden.</li>
+          <li>We collect what you type into our forms and the website chat, plus visit statistics and records of how visitors use the site (clicks, scrolling), with anything typed into forms or the chat hidden.</li>
           <li>We use it to reply to you, prepare your plan or quote, and do the work if you hire us.</li>
           <li>We don't sell your information, share it for advertising, or share your phone number with anyone for their marketing.</li>
           <li>Our forms are for people 18 and older.</li>
@@ -114,11 +115,13 @@
         <li><strong>Audit and quote forms:</strong> your name, email, phone number, business name or website, who the request is for, the goals and answers you pick (for example, leads a month or budget), anything you write about what you need, how you prefer to hear from us (email or text), and your confirmation that you are 18 or older.</li>
         <li><strong>Free guide:</strong> your first name, your email, and your confirmation that you are 18 or older and agree to receive emails.</li>
         <li><strong>Emails, texts and calls with us:</strong> what you tell us when we talk.</li>
+        <li id="chat"><strong>Website chat:</strong> the messages you send our AI assistant, its replies, and the page you opened the chat on. Before a chat is saved, we hide any email addresses, phone numbers and card-like numbers in it. The assistant is an AI: please don't share passwords, card numbers or other sensitive information in the chat.</li>
+        <li><strong>Chat follow-up requests:</strong> if you choose to leave your email in the chat's follow-up box, we also collect your email, your name or business name if you add it, a short summary of the chat written by our AI assistant, and your confirmation that you are 18 or older.</li>
       </ul>
       <p><strong>Information collected automatically.</strong></p>
       <ul>
         <li><strong>Visit statistics:</strong> Cloudflare Web Analytics counts page views, referring sites, approximate country, and device and browser type. It doesn't use cookies or fingerprinting and doesn't identify you.</li>
-        <li><strong>How the site is used:</strong> Microsoft Clarity records clicks, taps, scrolling, mouse movement and the pages you visit, along with device, browser, approximate location and a random visitor ID stored in a cookie. We use it to see which parts of the site help and where people get stuck. It is set to hide everything typed into our forms, so your name, email, phone and answers are never recorded by it. See section 5.</li>
+        <li><strong>How the site is used:</strong> Microsoft Clarity records clicks, taps, scrolling, mouse movement and the pages you visit, along with device, browser, approximate location and a random visitor ID stored in a cookie. We use it to see which parts of the site help and where people get stuck. It is set to hide everything typed into our forms and the website chat, including the chat's messages, so your name, email, phone, answers and chat messages are never recorded by it. See section 5.</li>
         <li><strong>Security logs:</strong> Cloudflare, which hosts this site, processes IP addresses and request details to deliver pages and block attacks.</li>
       </ul>
       <p><strong>Saved form progress.</strong> If you start the audit form and leave, your answers are saved in your own browser (local storage) for up to 7 days so you can pick up where you left off. They stay on your device and are not sent to us until you press "Get my free plan". They are cleared when you send the form. You can also clear them by clearing your browser's site data.</p>
@@ -138,7 +141,9 @@
       <p>We share information only with service providers that help us run the business, and only what they need to do their job. They aren't allowed to use it for their own marketing.</p>
       <ul>
         <li><strong>Web3Forms:</strong> delivers form submissions to our email.</li>
-        <li><strong>Google Workspace:</strong> our business email and documents.</li>
+        <li><strong>Anthropic:</strong> the AI provider behind our website chat. It receives your chat messages to write the replies and the follow-up summary, under business terms that don't use them to train its models.</li>
+        <li><strong>Supabase:</strong> our database, where saved chats, follow-up requests and records of what our AI agents do are stored.</li>
+        <li><strong>Google Workspace:</strong> our business email and documents, including emails our AI agents send us about chat follow-up requests.</li>
         <li><strong>Cloudflare:</strong> website hosting, security and visit statistics.</li>
         <li><strong>Microsoft Clarity:</strong> heatmaps and session replays of how the site is used, with form typing hidden. Microsoft processes this data under its own <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">privacy statement</a>.</li>
         <li><strong>Stripe:</strong> processes payments if you become a client. Stripe receives your card or bank details directly; we never see full card numbers.</li>
@@ -158,6 +163,7 @@
         <li><strong>Cloudflare Web Analytics</strong> is cookie-free. Cloudflare may set a strictly necessary security cookie to tell real visitors from bots.</li>
         <li><strong>Microsoft Clarity</strong> sets first-party cookies (such as _clck and _clsk) and Microsoft cookies (such as MUID) to recognize a returning browser and group a visit's pages together. They last up to a year. Clarity records how the site is used, as described in section 1, with everything typed into forms hidden. Microsoft may combine this data with other information it holds under its own privacy statement.</li>
         <li><strong>Local storage</strong> on the audit form saves your progress on your own device, as described in section 1.</li>
+        <li><strong>Session storage</strong> in the website chat keeps a random chat ID and a copy of your chat in the current browser tab, so the conversation follows you from page to page. It is cleared when you close the tab or click "New chat". The chat sets no cookies.</li>
       </ul>
       <p><strong>Your choices.</strong> If your browser sends a Global Privacy Control (GPC) or Do Not Track signal, Clarity does not load at all. You can also block or delete cookies in your browser settings, or opt out of Microsoft's use of data at <a href="https://account.microsoft.com/privacy/ad-settings" rel="noopener">Microsoft's privacy settings</a>. The site works fully without cookies.</p>
 
@@ -167,6 +173,8 @@
         <li><strong>Guide email list:</strong> until you unsubscribe. After that, we keep only your email on a do-not-email list so we don't contact you again.</li>
         <li><strong>Clients:</strong> for as long as we provide services, then as your service agreement says. We delete our copy of your data within 30 days of your written request after the agreement ends, except records we must keep for tax and legal reasons.</li>
         <li><strong>Saved form progress in your browser:</strong> up to 7 days, and cleared when you send the form.</li>
+        <li><strong>Website chats:</strong> deleted automatically 180 days after the message was sent. A chat follow-up request is kept like any other request (see above).</li>
+        <li><strong>Chat in your browser:</strong> until you close the tab or click "New chat".</li>
       </ul>
 
       <h2 id="rights">7. Your privacy rights</h2>
@@ -179,7 +187,7 @@
       </ul>
       <p>Residents of states with privacy laws, including California (CCPA/CPRA), Colorado (CPA), Virginia, Connecticut, Texas and Oregon, have these rights by law, along with the right to opt out of sale, targeted advertising and profiling. We don't do any of those. We honor these requests for everyone, whether or not a particular law applies to us.</p>
       <p><strong>How to ask:</strong> email <a href="mailto:hello@fkzequities.com">hello@fkzequities.com</a> with "Privacy request" in the subject. We will confirm your identity by replying to the email or phone number we have on file, and respond within 45 days. You can use an authorized agent if they have your written permission. We won't treat you differently for using your rights. If we turn down your request, you can appeal by replying with "Appeal" in the subject. We will answer within 45 days, and if you disagree with our answer you can contact your state attorney general.</p>
-      <p><strong>California notice at collection.</strong> In the last 12 months we collected identifiers (name, email, phone, and the random cookie IDs used by our analytics), commercial information (the services you're interested in and your business details), and internet activity (page statistics, and clicks and scrolling recorded by Microsoft Clarity). The sources, purposes, recipients and retention periods are described above. We have not sold or shared personal information, and we don't knowingly collect personal information from anyone under 18.</p>
+      <p><strong>California notice at collection.</strong> In the last 12 months we collected identifiers (name, email, phone, and the random cookie IDs used by our analytics), commercial information (the services you're interested in and your business details), the content of website chats, and internet activity (page statistics, and clicks and scrolling recorded by Microsoft Clarity). The sources, purposes, recipients and retention periods are described above. We have not sold or shared personal information, and we don't knowingly collect personal information from anyone under 18.</p>
 
       <h2 id="age">8. Age requirement</h2>
       <p>Our website forms and services are for people who are 18 or older. Each form asks you to confirm your age before you can send it. We don't knowingly collect personal information from anyone under 18. If we learn that we have, we delete it. If you believe a minor has sent us information, email <a href="mailto:hello@fkzequities.com">hello@fkzequities.com</a> and we will remove it.</p>
@@ -206,7 +214,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="wordmark" href="/" aria-label="FKZ Equities LLC home"><span class="wordmark-big">FKZ</span><span class="wordmark-small">Equities LLC</span></a>
-          <p>AI agents that bring businesses more customers and give people their time back. Serving clients nationwide.</p>
+          <p>AI agents that answer every lead, book more customers and handle the busywork, backed by a results guarantee. Plus flat-price projects for individuals. Serving clients across the U.S.</p>
         </div>
         <nav class="footer-col" aria-label="Services"><p class="footer-h">Services</p><a href="/agents">All 25 AI agents</a><a href="/#rates">Plans and pricing</a><a href="/individuals">For individuals</a><a href="/#how">How it works</a></nav>
         <nav class="footer-col" aria-label="Company"><p class="footer-h">Company</p><a href="/about">About us</a><a href="/#trust">Security and privacy</a><a href="/#guide">Free guide</a><a href="/faq">Questions</a><a href="/#contact">Get a free audit</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav>
