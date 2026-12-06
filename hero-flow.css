@@ -13,10 +13,10 @@
   --color-foreground: #F5F5F5;
   --color-muted-foreground: #A1A1AA;
   --color-border: rgba(255,255,255,.12);
-  --color-primary: #7FD8B7;
+  --color-primary: #FF6700;
   --color-primary-foreground: #0A0A0A;
-  --color-hero-accent: #7FD8B7;
-  --color-hero-action-hover: #9BE3C8;
+  --color-hero-accent: #FF6700;
+  --color-hero-action-hover: #FF8533;
   --font-hero-body: var(--font);
   --font-hero-display: var(--font);
   --font-hero-mono: var(--font);
@@ -25,19 +25,19 @@
   --workflow-panel-muted: #A1A1AA;
   --workflow-canvas-background: #0B0B0D;
   --workflow-panel-border: rgba(255,255,255,.14);
-  --workflow-panel-accent: #7FD8B7;
+  --workflow-panel-accent: #FF6700;
   --workflow-shadow-color: #000000;
-  --workflow-signal-color: #7FD8B7;
+  --workflow-signal-color: #FF6700;
   --workflow-code-purple: #B9A2FF;
-  --workflow-code-blue: #7FD8B7;
+  --workflow-code-blue: #FF6700;
   --workflow-code-gold: #F2C46B;
   color-scheme: dark;
   font-feature-settings: "tnum" 1;
 }
 .af-experience .ambient {
   background:
-    radial-gradient(ellipse 60% 55% at 72% 52%, rgba(127,216,183,.10), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 15% 10%, rgba(127,216,183,.04), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 72% 52%, rgba(255,103,0,.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 15% 10%, rgba(255,103,0,.04), transparent 70%),
     linear-gradient(180deg, #050505 0%, #000000 100%);
 }
 .af-experience .ambient::after {
@@ -47,7 +47,7 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 30%, transparent 80%);
 }
-.af-experience .flow-panel { box-shadow: 0 2px rgba(255,255,255,.06), 0 9px 0 var(--af-depth), 0 10px 0 var(--af-border), 0 50px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(127,216,183,.06); }
+.af-experience .flow-panel { box-shadow: 0 2px rgba(255,255,255,.06), 0 9px 0 var(--af-depth), 0 10px 0 var(--af-border), 0 50px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,103,0,.06); }
 
 /* Fixed site header floats over the hero: keep copy clear of it */
 .af-experience.simple .intro { padding-top: 130px; }
@@ -71,7 +71,7 @@
 .af-experience .flow-finale-sub { margin: -14px 0 30px; font-size: 17px; color: var(--af-muted); }
 
 /* Actions and terms */
-.af-experience .primary { border-radius: 8px; font-size: 14px; box-shadow: 0 8px 30px rgba(127,216,183,.18); }
+.af-experience .primary { border-radius: 8px; font-size: 14px; box-shadow: 0 8px 30px rgba(255,103,0,.18); }
 .af-experience .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .af-experience .text-link { font-size: 14px; font-weight: 500; color: var(--af-foreground); border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 2px; }
 .af-experience .text-link:hover { border-color: var(--mint); }
@@ -126,7 +126,7 @@
 .af-experience .agent-menu { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: min(1100px, 100%); margin: 0 0 22px; padding: 0; text-align: left; }
 .af-experience .agent-menu li { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px 12px; border-radius: 9px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-left: 3px solid var(--g); font-size: 13px; color: var(--af-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .af-experience .agent-menu li span { font-size: 11px; font-weight: 600; color: var(--af-muted); flex: none; }
-.af-experience .g-win { --g: #7FD8B7; } .af-experience .g-keep { --g: #6CB8FF; } .af-experience .g-mkt { --g: #F08DB0; }
+.af-experience .g-win { --g: #FF6700; } .af-experience .g-keep { --g: #6CB8FF; } .af-experience .g-mkt { --g: #F08DB0; }
 .af-experience .g-ops { --g: #B9A2FF; } .af-experience .g-money { --g: #F2C46B; } .af-experience .g-owner { --g: #F5F5F5; }
 .af-experience .flow-finale-sub { margin: 0 0 20px; font-size: 15px; }
 .af-experience .finale-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; pointer-events: auto; }
@@ -145,7 +145,7 @@
 @media (max-width: 540px) { .af-experience.simple .agent-menu { grid-template-columns: 1fr 1fr; } .af-experience.simple .agent-menu li { font-size: 12px; } }
 
 /* ---------- Chapters: accents and node positions ---------- */
-.af-experience .service-chapter[data-chapter="0"]{--accent:#7FD8B7}
+.af-experience .service-chapter[data-chapter="0"]{--accent:#FF6700}
 .af-experience .service-chapter[data-chapter="1"]{--accent:#F2C46B}
 .af-experience .service-chapter[data-chapter="2"]{--accent:#6CB8FF}
 .af-experience .service-chapter[data-chapter="3"]{--accent:#F08DB0}
@@ -154,22 +154,22 @@
 .af-experience .diagram-0 .node-0{left:3%;top:56%;--node-color:#6CB8FF}
 .af-experience .diagram-0 .node-1{left:27%;top:16%;--node-color:#B9A2FF}
 .af-experience .diagram-0 .node-2{left:52%;top:56%;--node-color:#F2C46B}
-.af-experience .diagram-0 .node-3{left:76%;top:16%;--node-color:#7FD8B7}
+.af-experience .diagram-0 .node-3{left:76%;top:16%;--node-color:#FF6700}
 .af-experience .diagram-1 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
 .af-experience .diagram-1 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
 .af-experience .diagram-1 .node-2{left:72%;top:19%;--node-color:#F2C46B}
 .af-experience .diagram-1 .node-3{left:35%;top:65%;--node-color:#F08DB0}
 .af-experience .diagram-2 .node-0{left:5%;top:19%;--node-color:#6CB8FF}
 .af-experience .diagram-2 .node-1{left:35%;top:19%;--node-color:#B9A2FF}
-.af-experience .diagram-2 .node-2{left:72%;top:19%;--node-color:#7FD8B7}
+.af-experience .diagram-2 .node-2{left:72%;top:19%;--node-color:#FF6700}
 .af-experience .diagram-2 .node-3{left:35%;top:65%;--node-color:#F08DB0}
 .af-experience .diagram-3 .node-0{left:3%;top:16%;--node-color:#F08DB0}
 .af-experience .diagram-3 .node-1{left:27%;top:56%;--node-color:#B9A2FF}
 .af-experience .diagram-3 .node-2{left:52%;top:16%;--node-color:#6CB8FF}
-.af-experience .diagram-3 .node-3{left:76%;top:56%;--node-color:#7FD8B7}
+.af-experience .diagram-3 .node-3{left:76%;top:56%;--node-color:#FF6700}
 .af-experience .diagram-5 .node-0{left:4%;top:37%;--node-color:#B9A2FF}
 .af-experience .diagram-5 .node-1{left:38%;top:10%;--node-color:#6CB8FF}
-.af-experience .diagram-5 .node-2{left:38%;top:64%;--node-color:#7FD8B7}
+.af-experience .diagram-5 .node-2{left:38%;top:64%;--node-color:#FF6700}
 .af-experience .diagram-5 .node-3{left:72%;top:10%;--node-color:#F2C46B}
 .af-experience .diagram-5 .node-4{left:72%;top:64%;--node-color:#F08DB0}
 .af-experience[data-layout=phone]:not(.simple) .flow-copy ol:has(> li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}

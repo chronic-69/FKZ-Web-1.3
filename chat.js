@@ -12,7 +12,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chat.css?v=3";
+  css.href = "/chat.css?v=4";
   document.head.appendChild(css);
 
   var local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
